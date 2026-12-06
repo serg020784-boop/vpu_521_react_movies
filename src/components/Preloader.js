@@ -2,7 +2,9 @@ import './Preloader.css';
 
 function Preloader() {
     return (
-        <div class="lds-circle"><div></div></div>
+        <div className="loader-wrapper">
+            <div className="lds-circle"><div></div></div>
+        </div>
     )
 }
 
