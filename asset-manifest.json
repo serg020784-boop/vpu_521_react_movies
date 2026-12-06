@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/vpu_521_react_movies/static/css/main.18ca0094.css",
-    "main.js": "/vpu_521_react_movies/static/js/main.6b4deebb.js",
+    "main.css": "/vpu_521_react_movies/static/css/main.65e37e7a.css",
+    "main.js": "/vpu_521_react_movies/static/js/main.b5fdfbc7.js",
     "static/js/453.c3b8d269.chunk.js": "/vpu_521_react_movies/static/js/453.c3b8d269.chunk.js",
     "index.html": "/vpu_521_react_movies/index.html",
-    "main.18ca0094.css.map": "/vpu_521_react_movies/static/css/main.18ca0094.css.map",
-    "main.6b4deebb.js.map": "/vpu_521_react_movies/static/js/main.6b4deebb.js.map",
+    "main.65e37e7a.css.map": "/vpu_521_react_movies/static/css/main.65e37e7a.css.map",
+    "main.b5fdfbc7.js.map": "/vpu_521_react_movies/static/js/main.b5fdfbc7.js.map",
     "453.c3b8d269.chunk.js.map": "/vpu_521_react_movies/static/js/453.c3b8d269.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.18ca0094.css",
-    "static/js/main.6b4deebb.js"
+    "static/css/main.65e37e7a.css",
+    "static/js/main.b5fdfbc7.js"
   ]
 }
