@@ -4,7 +4,8 @@ import React from 'react';
 class Search extends React.Component {
     state = {
         search: "",
-        type: "all"
+        type: "all",
+        page: 1
     }
     handleKey = (event) => {
         if (event.key === 'Enter') {
@@ -20,7 +21,34 @@ class Search extends React.Component {
             () => { this.props.searchMovie(this.state.search, this.state.type); }
         );
     }
+    prevPage = () => {
+        this.setState(
+            () => (this.state.page > 1 ? { page: this.state.page - 1 } : { page: 1 }),
+            () => {this.props.searchMovie(this.state.search, this.state.type, this.state.page)}
+        )
+    }
+    nextPage = () => {
+        this.setState(
+            //() => (this.state.page > 1 ? { page: this.state.page - 1 } : { page: 1 })
+            () => ({ page: this.state.page + 1 }),
+            () => { this.props.searchMovie(this.state.search, this.state.type, this.state.page) }
+        )
+    }
+    setPage = (number) => {
+        this.setState(
+            () => ({ page: number }),
+            () => this.props.searchMovie(this.state.search, this.state.type, this.state.page)
+        )
+    }
     render() {
+        //console.log('totalItems:\t', this.props);
+
+        let itemsPerPage = 10;
+        let totalPages = this.props.totalItems / itemsPerPage;
+        let numbers = [];
+        for (let i = 1; i <= totalPages; i++) {
+            numbers.push(i);
+        }
         return (
             <>
                 <div className="search">
@@ -37,10 +65,28 @@ class Search extends React.Component {
                     <label><input type="radio" name="category" data-type="series" onChange={this.handleFilter} />Series </label>
                     <label><input type="radio" name="category" data-type="game" onChange={this.handleFilter} />Games  </label>
 
-                    {/*<input type="radio" name="category" id="all" /><label for="all">All</label>*/}
-                    {/*<input type="radio" name="category" id="movies" /><label for="movies">Movies</label>*/}
-                    {/*<input type="radio" name="category" id="series" /><label for="series">Series</label>*/}
-                    {/*<input type="radio" name="category" id="movies" /><label for="movies">Games</label>*/}
+                </div>
+                <div className="pagination">
+                    <button className="btn" onClick={this.prevPage}>Prev</button>
+                        <div className="pages">
+                        {
+                            numbers.map(
+                                (element) =>
+                                (
+                                    //index === 0 ? "" :
+                                    <button className={element === this.state.page ? "btn current-page" : "btn"}
+                                        key={element}
+                                        onClick={() => (this.setPage(element))}
+                                    >
+                                        {element}
+                                    </button>
+                                )
+                            )   
+                        }
+
+                    </div>
+                    
+                    <button className="btn" onClick={this.nextPage}>Next</button>
 
                 </div>
             </>
