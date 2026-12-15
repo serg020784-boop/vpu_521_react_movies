@@ -39,3 +39,9 @@
 	color:#006E81;
 	font-weight:bold;
 }
+.btn:disabled{
+	background-color:#CCC;
+	border-color:#CCC;
+	color:#888;
+	cursor:default;
+}

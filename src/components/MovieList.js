@@ -7,7 +7,7 @@ function MovieList(props) {
             {
                 props.movies.map(
                     movie => { 
-                        return <Movie{...movie } />
+                        return <Movie key={movie.imdbID} {...movie} />
                     }
                 )
             }

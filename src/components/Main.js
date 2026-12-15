@@ -1,4 +1,4 @@
-﻿import './Main.css';
+import './Main.css';
 import React from 'react';
 import MovieList from './MovieList';
 import Preloader from './Preloader';

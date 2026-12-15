@@ -1,4 +1,4 @@
-﻿import './Search.css';
+import './Search.css';
 import React from 'react';
 
 class Search extends React.Component {
@@ -27,10 +27,10 @@ class Search extends React.Component {
             () => {this.props.searchMovie(this.state.search, this.state.type, this.state.page)}
         )
     }
+    totalPages = () => Math.min(100, Math.max(1, Math.ceil(this.props.totalItems / 10)))
     nextPage = () => {
         this.setState(
-            //() => (this.state.page > 1 ? { page: this.state.page - 1 } : { page: 1 })
-            () => ({ page: this.state.page + 1 }),
+            () => (this.state.page < this.totalPages() ? { page: this.state.page + 1 } : { page: this.totalPages() }),
             () => { this.props.searchMovie(this.state.search, this.state.type, this.state.page) }
         )
     }
@@ -43,8 +43,7 @@ class Search extends React.Component {
     render() {
         //console.log('totalItems:\t', this.props);
 
-        let itemsPerPage = 10;
-        let totalPages = this.props.totalItems / itemsPerPage;
+        let totalPages = this.totalPages();
         let numbers = [];
         for (let i = 1; i <= totalPages; i++) {
             numbers.push(i);
@@ -67,7 +66,7 @@ class Search extends React.Component {
 
                 </div>
                 <div className="pagination">
-                    <button className="btn" onClick={this.prevPage}>Prev</button>
+                    <button className="btn" onClick={this.prevPage} disabled={this.state.page <= 1}>Prev</button>
                         <div className="pages">
                         {
                             numbers.map(
@@ -86,7 +85,7 @@ class Search extends React.Component {
 
                     </div>
                     
-                    <button className="btn" onClick={this.nextPage}>Next</button>
+                    <button className="btn" onClick={this.nextPage} disabled={this.state.page >= totalPages}>Next</button>
 
                 </div>
             </>
